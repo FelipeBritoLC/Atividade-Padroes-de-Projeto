@@ -1,20 +1,20 @@
 package locadora;
 
-public class Automovel {
-    public static final int BASICO = 0;   // Carros hatch
-    public static final int FAMILIA = 1;  // Carros Sedan ou SUV básico
-    public static final int LUXO = 2;     // Carros padrão luxo
+public class Automovel implements Alugavel {
+    public static final int BASICO = 0;
+    public static final int FAMILIA = 1;
+    public static final int LUXO = 2;
 
     private String descricao;
     private String placa;
-    private int ano; // Ano de fabricação
-    private int codigoDoPreco;
+    private int ano;
+    private Classificacao classificacao; 
 
     public Automovel(String descricao, int ano, String placa, int codigoDoPreco) {
         this.descricao = descricao;
         this.placa = placa;
         this.ano = ano;
-        this.codigoDoPreco = codigoDoPreco;
+        setCodigoDoPreco(codigoDoPreco); 
     }
 
     public String getDescricao() {
@@ -30,46 +30,33 @@ public class Automovel {
     }
 
     public int getCodigoDoPreco() {
-        return codigoDoPreco;
+        return classificacao.getCodigoDoPreco();
     }
 
     public void setCodigoDoPreco(int codigoDoPreco) {
-        this.codigoDoPreco = codigoDoPreco;
-    }
-
-    //calcula o valor de uma locação, dado o número de dias
-    public float valorDeUmaLocacao(int diasAlugado) {
-        float valorDaLocacao = 0.0f;
-
         switch (codigoDoPreco) {
             case BASICO:
-                valorDaLocacao += diasAlugado * 90.0;
+                classificacao = new Basica();
                 break;
-
             case FAMILIA:
-                valorDaLocacao += diasAlugado * 130.0;
+                classificacao = new Familia();
                 break;
-
             case LUXO:
-                valorDaLocacao += diasAlugado * 200.0;
-                if (diasAlugado > 4) {
-                    valorDaLocacao *= 0.9; // desconto de 10%
-                }
+                classificacao = new Luxo();
                 break;
+            default:
+                throw new IllegalArgumentException("Código de preço inválido!");
         }
-
-        return valorDaLocacao;
     }
 
-    //calcula pontos de locador frequente com base no tipo de carro e dias
-    public int getPontosDeLocadorFrequente(int diasAlugado) {
-        int pontos = 1;
+    
+    @Override
+    public double getValorDaLocacao(int diasAlugado) {
+        return classificacao.getValorDaLocacao(diasAlugado);
+    }
 
-        // bônus: carro de luxo alugado por pelo menos 3 dias
-        if (codigoDoPreco == LUXO && diasAlugado > 2) {
-            pontos += 2;
-        }
-
-        return pontos;
+    @Override
+    public int getPontosDeAlugadorFrequente(int diasAlugado) {
+        return classificacao.getPontosDeAlugadorFrequente(diasAlugado);
     }
 }

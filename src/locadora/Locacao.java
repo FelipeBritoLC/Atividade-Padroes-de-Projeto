@@ -1,29 +1,27 @@
 package locadora;
 
 public class Locacao {
-    private Automovel carro;
+    private Alugavel item;
     private int diasAlugado;
 
-    public Locacao(Automovel carro, int diasAlugado) {
-        this.carro = carro;
+    public Locacao(Alugavel item, int diasAlugado) {
+        this.item = item;
         this.diasAlugado = diasAlugado;
     }
 
-    public Automovel getCarro() {
-        return carro;
+    public Alugavel getItem() {
+        return item;
     }
 
     public int getDiasAlugado() {
         return diasAlugado;
     }
 
-    //Agora apenas delega para Automovel
-    public float valorDeUmaLocacao() {
-        return carro.valorDeUmaLocacao(diasAlugado);
+    public double valorDeUmaLocacao() {
+        return item.getValorDaLocacao(diasAlugado);
     }
 
-    //Também delega
-    public int getPontosDeLocadorFrequente() {
-        return carro.getPontosDeLocadorFrequente(diasAlugado);
+    public int getPontosDeAlugadorFrequente() {
+        return item.getPontosDeAlugadorFrequente(diasAlugado);
     }
 }
